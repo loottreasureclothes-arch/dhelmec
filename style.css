@@ -228,3 +228,34 @@ footer .abajo{margin-top:34px;padding-top:16px;border-top:1px solid var(--linea)
 .grid-m .maq img{aspect-ratio:1;object-fit:contain;width:100%;background:#fff;padding:8px;transition:transform .4s}
 .grid-m .maq:hover img{transform:scale(1.04)}
 .grid-m .maq b{position:absolute;left:0;right:0;bottom:0;background:var(--rojo);color:#fff;font-family:var(--ft);text-transform:uppercase;letter-spacing:.1em;font-size:13px;padding:6px 10px;text-align:center}
+
+/* Folder DHELMEC: servicios que ofrecemos, proyectos, clientes, organigrama */
+.ofr{list-style:none;display:grid;gap:10px;counter-reset:o}
+@media(min-width:800px){.ofr{grid-template-columns:1fr 1fr}}
+.ofr li{counter-increment:o;display:flex;gap:14px;align-items:flex-start;background:var(--negro);padding:18px;border-left:3px solid var(--rojo);border-radius:var(--radio);font-size:17px;line-height:1.35}
+.ofr li::before{content:counter(o,decimal-leading-zero);font-family:var(--ft);font-weight:800;font-size:24px;line-height:1;color:var(--amarillo);flex:none}
+.proy{display:grid;gap:10px}
+@media(min-width:640px){.proy{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.proy{grid-template-columns:repeat(3,1fr)}}
+.proy div{background:var(--negro);padding:24px 20px;border-top:3px solid var(--amarillo);border-radius:var(--radio)}
+section:not(.band) .proy div{background:var(--carbon)}
+.proy small{display:block;font-family:var(--ft);text-transform:uppercase;letter-spacing:.16em;font-size:13px;font-weight:700;color:var(--amarillo);margin-bottom:8px}
+.proy b{display:block;font-family:var(--ft);text-transform:uppercase;font-size:26px;line-height:1.02;font-weight:800}
+.proy span{display:block;color:var(--gris);font-size:15px;margin-top:8px}
+.cli{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.cli{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.cli{grid-template-columns:repeat(5,1fr)}}
+.cli span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:84px;padding:12px;background:var(--crema);color:#151515;font-family:var(--ft);text-transform:uppercase;font-weight:800;font-size:19px;line-height:1.05;letter-spacing:.02em;border-radius:var(--radio)}
+.cli.chico span{min-height:58px;font-size:16px;background:var(--negro);color:var(--crema);border:1px solid var(--linea)}
+@media(min-width:1000px){.cli.chico{grid-template-columns:repeat(8,1fr)}}
+.val.seis div{padding:22px 18px}.val.seis b{margin:0;font-size:24px}
+@media(min-width:1000px){.val.seis{grid-template-columns:repeat(6,1fr)}}
+.mv article p+p{margin-top:10px}
+.org{display:grid;gap:10px;text-align:center}
+.org>div{display:grid;gap:10px}
+.org b{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px;font-family:var(--ft);text-transform:uppercase;letter-spacing:.06em;font-size:17px;line-height:1.05;border-radius:var(--radio)}
+.org .n1 b{background:var(--rojo);color:#fff;font-size:22px;max-width:420px;width:100%;margin-inline:auto}
+.org .n2 b{background:var(--amarillo);color:#111}
+.org .n3 b{background:var(--negro);border:1.5px solid var(--amarillo);color:var(--crema)}
+@media(min-width:700px){.org .n2{grid-template-columns:repeat(3,1fr)}.org .n3{grid-template-columns:repeat(5,1fr)}}
+.lista-c a+a{color:var(--crema)}

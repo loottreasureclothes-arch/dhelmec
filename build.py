@@ -35,9 +35,9 @@ def shell(archivo, titulo, desc, cuerpo):
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><img src="img/logo.png" alt="DHELMEC"><p>Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. Instalaciones electromecánicas, fabricación metálica, ductos, tuberías y maniobras para la industria. Aguascalientes, México.</p></div>
+      <div><img src="img/logo.png" alt="DHELMEC"><p>Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. Instalaciones electromecánicas, proyectos eléctricos, pailería, tuberías y maniobras para la industria. Más de 30 años de experiencia. Aguascalientes, México.</p></div>
       <div><h4>Menú</h4><nav>{nav}</nav></div>
-      <div><h4>Contacto</h4><p data-dir>Circe, Las Hadas, 20140 Aguascalientes, Ags.</p><p>Tel: <a class="pend" data-tel href="#">por confirmar</a></p><p>Correo: <a class="pend" data-email href="#">por confirmar</a></p></div>
+      <div><h4>Contacto</h4><p data-dir>Calle Circe #106, Fracc. Las Hadas, C.P. 20140, Aguascalientes, Ags.</p><p>Tel: <a class="pend" data-tel href="#">por confirmar</a><a data-tel2 href="#"></a></p><p>Correo: <a class="pend" data-email href="#">por confirmar</a></p></div>
     </div>
     <div class="abajo"><span>© 2026 DHELMEC · Desarrollos Hidrocálidos Electromecánicos S.A. de C.V.</span><a href="#top">Volver arriba ↑</a></div>
   </div>
@@ -54,7 +54,7 @@ SERVICIOS = [
  ("paileria","img/f-s-estructuras.jpg","Pailería y estructuras","Fabricación metálica ligera y media","Bases, soportes, plataformas, protecciones, racks y estructuras metálicas para dentro de planta. Diseñadas para cargar lo que tu proceso necesita."),
  ("soldadura","img/f-s-inox.jpg","Soldadura e inoxidable","Fabricación, unión y adecuaciones","Soldadura para mantenimiento, montaje y fabricación de componentes metálicos, incluyendo piezas en acero inoxidable para alimentos y procesos."),
  ("tuberias","img/f-s-tuberias.jpg","Tuberías de proceso","Fabricación, montaje y adecuación","Spools, tramos bridados y modificaciones de tubería para servicios industriales: agua, aire, vapor y procesos, adaptados a la operación del cliente."),
- ("maquinaria","img/n-m-hydratool.jpg","Movimiento de maquinaria","Descarga, maniobra y colocación","Bajamos, movemos y colocamos equipos y maquinaria con montacargas y maniobras controladas, hasta dejarlos en el punto exacto dentro de la planta."),
+ ("maquinaria","img/p-maniobra-maquinaria.jpg","Movimiento de maquinaria","Descarga, maniobra y colocación","Bajamos, movemos y colocamos equipos y maquinaria con montacargas y maniobras controladas, hasta dejarlos en el punto exacto dentro de la planta."),
 ]
 
 def tarjetas():
@@ -69,6 +69,52 @@ def collage():
     for i,n in enumerate(GAL_HOME):
         out.append(f'<a href="img/{n}.jpg" data-lb class="{"g" if i==0 else ""}"><img src="img/{n}.jpg" alt="Trabajo DHELMEC" loading="lazy"></a>')
     return "".join(out)
+
+
+# ---------- DATOS DEL FOLDER DE DHELMEC (dic 2026) ----------
+OFRECEMOS = [
+ "Fabricación y modificación de instalaciones electromecánicas",
+ "Proyectos eléctricos en baja y mediana tensión",
+ "Proyectos mecánicos a nivel industrial",
+ "Mantenimiento e instalación de subestaciones eléctricas",
+ "Fabricación de pailería en general",
+ "Equipos en aceros inoxidables",
+ "Fabricación e instalación de redes de tuberías de agua",
+ "Redes contra incendio, tuberías en acero inoxidable, tuberías de aluminio y aislamientos térmicos de tuberías",
+ "Diseño y fabricación de equipos electromecánicos a medida",
+ "Diseño y fabricación de equipos de extracción",
+]
+CLIENTES = ["Takasago Thermal Engineering","Fujita","Tenneco","Federal-Mogul","Maeda","Marelli","Tohken Thermo Mexicana","Donaldson","Sumitomo","TSTM · Toyotsu Smelting Technology México","Hutchinson","Kurota México","Sakaiya de México","GCPEASA","Advanced Composites Mexicana"]
+PROYECTOS = [
+ ("Instalaciones eléctricas","Ampliación planta Hitachi","Querétaro"),
+ ("Instalaciones eléctricas","Planta Vuteq","Apaseo el Grande, Gto."),
+ ("Instalaciones eléctricas","Hotel Juriquilla","Querétaro"),
+ ("Maniobras","Instalación de chimenea · Federal-Mogul","Aguascalientes"),
+ ("Maniobras","Descarga de maquinaria · Federal-Mogul","Aguascalientes"),
+ ("Maniobras","Instalación de prensa · Kurota","Aguascalientes"),
+]
+MARCAS = ["3M","Leviton","Condulac","Square D","Burndy","Lithonia Lighting","Argos","Viakon","Arrow Hart","Condumex","Eaton","Schneider Electric","Siemens","bticino","Philips","ABB"]
+
+def proyectos_bloque(clase=""):
+    cards = "".join(f'<div><small>{t}</small><b>{n}</b><span>{l}</span></div>' for t,n,l in PROYECTOS)
+    return f'''<section class="{clase}" id="proyectos"><div class="wrap">
+    <div class="cab" data-rv><div><p class="ojo">Proyectos</p><h2>Obras <em>realizadas.</em></h2></div><p>Instalaciones eléctricas y maniobras en Aguascalientes, Querétaro y Guanajuato.</p></div>
+    <div class="proy" data-rv-g>{cards}</div>
+  </div></section>'''
+
+def clientes_bloque(clase=""):
+    items = "".join(f'<span>{c}</span>' for c in CLIENTES)
+    return f'''<section class="{clase}" id="clientes"><div class="wrap">
+    <div class="cab" data-rv><div><p class="ojo">Nuestros clientes</p><h2>Empresas que <em>ya atendimos.</em></h2></div></div>
+    <div class="cli" data-rv-g>{items}</div>
+  </div></section>'''
+
+def marcas_bloque():
+    items = "".join(f'<span>{m}</span>' for m in MARCAS)
+    return f'''<section class="band" id="marcas"><div class="wrap">
+    <div class="cab" data-rv><div><p class="ojo">Materiales</p><h2>Marcas que <em>manejamos.</em></h2></div></div>
+    <div class="cli chico" data-rv-g>{items}</div>
+  </div></section>'''
 
 CONTACTO_BLOQUE = '''
 <section id="cotizar" class="band">
@@ -90,12 +136,12 @@ CONTACTO_BLOQUE = '''
         <p class="ojo">Contacto directo</p>
         <h2>Hablemos de <em>tu planta.</em></h2>
         <div class="lista-c" style="margin-top:26px">
-          <div><b>Taller y oficina</b><span data-dir>Circe, Las Hadas, 20140 Aguascalientes, Ags.</span></div>
-          <div><b>Teléfono</b><a class="pend" data-tel href="#">por confirmar</a></div>
+          <div><b>Taller y oficina</b><span data-dir>Calle Circe #106, Fracc. Las Hadas, C.P. 20140, Aguascalientes, Ags.</span></div>
+          <div><b>Teléfono</b><a class="pend" data-tel href="#">por confirmar</a><a data-tel2 href="#"></a></div>
           <div><b>Correo</b><a class="pend" data-email href="#">por confirmar</a></div>
           <div><b>Horario</b><span>Lunes a viernes · Atención en planta y en taller</span></div>
         </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn wa solo-wa" href="#">Escribir por WhatsApp</a><a class="btn amarillo" target="_blank" rel="noopener" href="https://maps.google.com/?q=Circe%2C+Las+Hadas%2C+20140+Aguascalientes%2C+Ags.">Ver en el mapa</a></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn wa solo-wa" href="#">Escribir por WhatsApp</a><a class="btn amarillo" target="_blank" rel="noopener" href="https://maps.google.com/?q=Circe+106%2C+Las+Hadas%2C+20140+Aguascalientes%2C+Ags.">Ver en el mapa</a></div>
       </div>
     </div>
   </div>
@@ -111,7 +157,7 @@ index = f'''
     <h1 class="enter d1">Fabricamos e instalamos <em>lo que tu planta necesita.</em></h1>
     <p class="lead enter d2">Instalaciones electromecánicas, ductos, pailería, tuberías de proceso y movimiento de maquinaria. Un solo equipo de principio a fin.</p>
     <div class="acciones enter d3"><a class="btn lleno" href="#cotizar">Cotizar proyecto</a><a class="btn wa solo-wa" href="#">WhatsApp</a><a class="btn" href="servicios.html">Ver servicios</a></div>
-    <div class="marcas enter d3"><span>Instalaciones</span><span>Fabricación</span><span>Montaje</span><span>Maniobras</span></div>
+    <div class="marcas enter d3"><span>Más de 30 años</span><span>Instalaciones</span><span>Fabricación</span><span>Maniobras</span></div>
   </div>
 </section>
 
@@ -121,6 +167,8 @@ index = f'''
     <div class="serv" data-rv-g>{tarjetas()}</div>
   </div>
 </section>
+{proyectos_bloque("band")}
+{clientes_bloque()}
 
 <section class="band" id="trabajos">
   <div class="wrap">
@@ -137,8 +185,8 @@ index = f'''
       <div data-rv>
         <p class="ojo">Quién es DHELMEC</p>
         <h2>Soluciones que <em>funcionan en planta.</em></h2>
-        <p class="lead" style="margin-top:16px">Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. atiende proyectos de instalación, fabricación metálica y maniobras industriales desde Aguascalientes. Taller propio con cizallas, dobladoras, taladro radial y equipo de soldadura.</p>
-        <div class="datos"><div><b>Ags.</b><small>Taller propio en Las Hadas</small></div><div><b>6</b><small>áreas de servicio</small></div><div><b>1</b><small>equipo de principio a fin</small></div></div>
+        <p class="lead" style="margin-top:16px">Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. hace trabajos electromecánicos con servicios técnicos en electricidad, electrónica y mecánica: proyecto, control e instalación. Taller propio en Aguascalientes con cizallas, dobladoras, taladro radial y equipo de soldadura.</p>
+        <div class="datos"><div><b>30+</b><small>años de experiencia</small></div><div><b>15</b><small>clientes industriales</small></div><div><b>Ags.</b><small>taller propio en Las Hadas</small></div></div>
         <div style="margin-top:28px"><a class="btn" href="nosotros.html">Conoce más</a></div>
       </div>
     </div>
@@ -164,30 +212,42 @@ for i,(id_,img,t,sub,txt) in enumerate(SERVICIOS):
     filas.append(f'''<div class="fila-s {"inv" if i%2 else ""}" id="{id_}" data-rv><img src="{img}" alt="{t}" loading="lazy"><div class="texto"><h4>Servicio 0{i+1}</h4><h3>{t}</h3><h4>{sub}</h4><p>{txt}</p><a class="btn" href="contacto.html">Solicitar cotización</a></div></div>''')
 servicios = f'''
 <section class="sub" id="top"><img class="fondo" src="img/n-ductos-instalados.jpg" alt=""><div class="wrap"><p class="ojo enter">Servicios</p><h1 class="enter d1">Lo que hacemos, <em>área por área.</em></h1><p class="lead enter d2">Fabricación, instalación y maniobra para las necesidades reales de cada proyecto industrial.</p></div></section>
+<section class="band"><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Servicios que ofrecemos</p><h2>Todo lo que <em>hacemos.</em></h2></div></div><ol class="ofr" data-rv-g>{"".join(f"<li>{o}</li>" for o in OFRECEMOS)}</ol></div></section>
 <section><div class="wrap">{"".join(filas)}</div></section>
-{CONTACTO_BLOQUE}
+{marcas_bloque()}
+{CONTACTO_BLOQUE.replace('class="band"','class=""')}
 '''
 
 # ---------- NOSOTROS ----------
 nosotros = f'''
-<section class="sub" id="top"><img class="fondo" src="img/f-s-estructuras.jpg" alt=""><div class="wrap"><p class="ojo enter">Nosotros</p><h1 class="enter d1">Soluciones industriales <em>hechas a la medida.</em></h1><p class="lead enter d2">Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. es una empresa de Aguascalientes dedicada a instalaciones electromecánicas, fabricación metálica y servicios para la industria.</p></div></section>
+<section class="sub" id="top"><img class="fondo" src="img/f-s-estructuras.jpg" alt=""><div class="wrap"><p class="ojo enter">Nosotros</p><h1 class="enter d1">Soluciones industriales <em>hechas a la medida.</em></h1><p class="lead enter d2">Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. es una empresa de Aguascalientes dedicada a trabajos electromecánicos, con más de 30 años de experiencia.</p></div></section>
 <section><div class="wrap"><div class="dos">
-  <div data-rv><p class="ojo">Quiénes somos</p><h2>Trabajo técnico. <em>Soluciones reales.</em></h2><p class="lead" style="margin-top:16px">Atendemos proyectos eléctricos, mecánicos, hidráulicos y metalmecánicos de acuerdo con las condiciones y necesidades operativas de cada cliente. Contamos con taller propio equipado con cizalla hidráulica, dobladoras, taladro radial, roladora y equipo de soldadura.</p>
-  <div class="datos"><div><b>Taller</b><small>propio en Las Hadas</small></div><div><b>Campo</b><small>instalación en planta</small></div><div><b>Ags.</b><small>y región</small></div></div></div>
+  <div data-rv><p class="ojo">Quiénes somos</p><h2>Trabajo técnico. <em>Soluciones reales.</em></h2><p class="lead" style="margin-top:16px">Damos servicios técnicos en las áreas de electricidad, electrónica y mecánica para cubrir las necesidades de proyecto, control e instalación. Contamos con taller propio equipado con cizallas, dobladoras, taladro radial y equipo de soldadura.</p>
+  <div class="datos"><div><b>30+</b><small>años de experiencia</small></div><div><b>Taller</b><small>propio en Las Hadas</small></div><div><b>Campo</b><small>instalación en planta</small></div></div></div>
   <div class="foto-marco" data-rv><img src="img/f-s-tuberias.jpg" alt="Tuberías bridadas fabricadas por DHELMEC" loading="lazy"><span>Tubería de proceso · taller DHELMEC</span></div>
 </div></div></section>
 <section class="band"><div class="wrap"><div class="mv" data-rv-g>
-  <article><span>01</span><h3>Misión</h3><p>Brindar soluciones electromecánicas y de fabricación metálica que respondan de manera funcional a las necesidades de cada proyecto industrial.</p></article>
-  <article><span>02</span><h3>Visión</h3><p>Consolidarnos como una empresa confiable en soluciones industriales, reconocida por la calidad del trabajo y la atención directa a cada proyecto.</p></article>
+  <article><span>01</span><h3>Misión</h3><p>Somos una empresa dedicada a hacer trabajos electromecánicos con servicios técnicos en las áreas de electricidad, electrónica y mecánica, para así cubrir las necesidades de proyecto, control e instalación.</p><p>Tenemos el reconocimiento de nuestros clientes y agrupaciones del mismo ramo por nuestra capacidad técnica y tecnológica, administrativa, creativa y de innovación, para alcanzar nuestra premisa máxima: la satisfacción total del cliente. Nos respaldan más de 30 años de experiencia laboral.</p></article>
+  <article><span>02</span><h3>Visión</h3><p>Ser una empresa conocida a nivel nacional a mediano plazo y ser reconocidos por nuestros clientes como la mejor y más sólida empresa de prestación de servicios de electromecánica en nuestra rama, para los sectores comerciales e industriales, y con esto contribuir al crecimiento económico aplicando estándares de la más alta calidad a todos nuestros servicios.</p></article>
 </div></div></section>
 <section><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Lo que nos guía</p><h2>Nuestros <em>valores.</em></h2></div></div>
-<div class="val" data-rv-g>
-  <div><b>Responsabilidad</b><p>Compromiso con cada trabajo y con las necesidades del cliente.</p></div>
-  <div><b>Calidad</b><p>Cuidado en la fabricación, instalación y terminación de cada proyecto.</p></div>
-  <div><b>Seguridad</b><p>Atención a las condiciones de trabajo y al manejo correcto de equipos.</p></div>
-  <div><b>Trabajo en equipo</b><p>Coordinación entre personal técnico, ingenieros y cliente.</p></div>
+<div class="val seis" data-rv-g>
+  <div><b>Responsabilidad</b></div>
+  <div><b>Calidad</b></div>
+  <div><b>Entrega</b></div>
+  <div><b>Respeto</b></div>
+  <div><b>Compañerismo</b></div>
+  <div><b>Igualdad</b></div>
 </div></div></section>
-{CONTACTO_BLOQUE}
+<section class="band"><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Cómo estamos organizados</p><h2>Nuestro <em>equipo.</em></h2></div></div>
+<div class="org" data-rv>
+  <div class="n1"><b>Gerente general</b></div>
+  <div class="n2"><b>Gerente administrativo</b><b>Supervisores de proyectos</b><b>Diseñadores</b></div>
+  <div class="n3"><b>Auxiliares contables</b><b>Auxiliares administrativos</b><b>Cuadrillas eléctricas</b><b>Cuadrillas mecánicas</b><b>Cuadrillas de soldadores</b></div>
+</div></div></section>
+{clientes_bloque()}
+{proyectos_bloque("band")}
+{CONTACTO_BLOQUE.replace('class="band"','class=""')}
 '''
 
 # ---------- CONÓCENOS (galería completa) ----------
@@ -207,12 +267,9 @@ conocenos = f'''
 <section class="band"><div class="wrap">
   <div class="cab" data-rv><div><p class="ojo">Todo listo para completar</p><h2>Lo que falta <em>de DHELMEC.</em></h2></div><p>La página ya funciona. Estos datos se agregan en cuanto el taller los mande.</p></div>
   <div class="falta" data-rv-g>
-    <div><i></i><div><b>WhatsApp y teléfono</b><span>Con el número, todos los botones verdes y el formulario mandan directo al taller.</span></div></div>
-    <div><i></i><div><b>Correo oficial</b><span>Para el pie de página y el formulario.</span></div></div>
+    <div><i></i><div><b>WhatsApp</b><span>Con el número de celular, los botones verdes y el formulario mandan directo al taller.</span></div></div>
     <div><i></i><div><b>Video del dron</b><span>Va de fondo en la portada mostrando todas las instalaciones.</span></div></div>
-    <div><i></i><div><b>Proyectos con nombre</b><span>Foto, cliente o planta y qué se hizo, para la sección de obras.</span></div></div>
-    <div><i></i><div><b>Logos de clientes</b><span>Empresas e industrias con las que han trabajado.</span></div></div>
-    <div><i></i><div><b>Equipo</b><span>Foto, nombre y puesto de los responsables.</span></div></div>
+    <div><i></i><div><b>Fotos de los proyectos</b><span>Hitachi, Vuteq, Hotel Juriquilla, Federal-Mogul y Kurota ya están con nombre; falta su foto en buena calidad.</span></div></div>
     <div><i></i><div><b>Qué hace la máquina ARES</b><span>No aparece en catálogos; falta confirmar su función para describirla.</span></div></div>
   </div>
 </div></section>
@@ -223,13 +280,13 @@ conocenos = f'''
 contacto = f'''
 <section class="sub" id="top"><img class="fondo" src="img/f-s-instalaciones.jpg" alt=""><div class="wrap"><p class="ojo enter">Contacto</p><h1 class="enter d1">Hablemos de <em>tu proyecto.</em></h1><p class="lead enter d2">Cuéntanos qué necesitas fabricar, instalar, adecuar o mover. Estamos en Aguascalientes.</p></div></section>
 {CONTACTO_BLOQUE.replace('<section id="cotizar" class="band">','<section id="cotizar">')}
-<section class="band" style="padding-top:0"><div class="wrap" data-rv><iframe class="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa DHELMEC" src="https://maps.google.com/maps?q=Circe%2C+Las+Hadas%2C+20140+Aguascalientes%2C+Ags.&z=15&output=embed"></iframe></div></section>
+<section class="band" style="padding-top:0"><div class="wrap" data-rv><iframe class="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa DHELMEC" src="https://maps.google.com/maps?q=Circe+106%2C+Las+Hadas%2C+20140+Aguascalientes%2C+Ags.&z=15&output=embed"></iframe></div></section>
 '''
 
 paginas = {
- "index.html": ("DHELMEC · Fabricación metálica e instalaciones electromecánicas en Aguascalientes","Instalaciones electromecánicas, ductos, pailería, tuberías de proceso y movimiento de maquinaria. Taller propio en Aguascalientes.", index),
+ "index.html": ("DHELMEC · Fabricación metálica e instalaciones electromecánicas en Aguascalientes","Instalaciones electromecánicas, proyectos eléctricos, pailería, tuberías y maniobras de maquinaria. Más de 30 años de experiencia. Aguascalientes.", index),
  "servicios.html": ("Servicios | DHELMEC","Instalaciones electromecánicas, ductos, pailería, soldadura, tuberías de proceso y movimiento de maquinaria.", servicios),
- "nosotros.html": ("Nosotros | DHELMEC","Quiénes somos, misión, visión y valores de Desarrollos Hidrocálidos Electromecánicos.", nosotros),
+ "nosotros.html": ("Nosotros | DHELMEC","Quiénes somos, misión, visión, valores, clientes y proyectos de Desarrollos Hidrocálidos Electromecánicos.", nosotros),
  "conocenos.html": ("Conócenos | DHELMEC","Galería del taller de DHELMEC en Aguascalientes.", conocenos),
  "contacto.html": ("Contacto | DHELMEC","Cotiza tu proyecto industrial con DHELMEC en Aguascalientes.", contacto),
 }

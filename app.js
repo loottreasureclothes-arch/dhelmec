@@ -16,6 +16,9 @@
     document.querySelectorAll("[data-tel]").forEach(function(el){
       if(C.tel){ el.textContent = C.tel; if(el.tagName==="A") el.href = "tel:" + C.tel.replace(/\s/g,""); el.classList.remove("pend"); }
     });
+    document.querySelectorAll("[data-tel2]").forEach(function(el){
+      if(C.tel2){ el.textContent = " · " + C.tel2; el.href = "tel:" + C.tel2.replace(/\s/g,""); } else { el.remove(); }
+    });
     document.querySelectorAll("[data-email]").forEach(function(el){
       if(C.email){ el.textContent = C.email; if(el.tagName==="A") el.href = "mailto:" + C.email; el.classList.remove("pend"); }
     });
