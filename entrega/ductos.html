@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotizar ductos y espiroducto | DHELMEC Aguascalientes</title>
+<meta name="description" content="Cotiza espiroducto, ducto recto, codos y piezas especiales en galvanizado, acero negro e inoxidable. Fabricación en Aguascalientes.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Cotizar ductos y espiroducto | DHELMEC Aguascalientes"><meta property="og:description" content="Cotiza espiroducto, ducto recto, codos y piezas especiales en galvanizado, acero negro e inoxidable. Fabricación en Aguascalientes."><meta property="og:image" content="https://loottreasureclothes-arch.github.io/dhelmec/entrega/img/r-15.jpg">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="DHELMEC inicio"><img src="img/logo.png" alt="DHELMEC"></a>
+    <nav class="nav"><a href="index.html" class="">Inicio</a><a href="servicios.html" class="">Servicios</a><a href="ductos.html" class="act">Cotizar ductos</a><a href="conocenos.html" class="">Conócenos</a><a href="nosotros.html" class="">Nosotros</a><a href="contacto.html" class="">Contacto</a><a href="contacto.html" class="btn">Cotizar</a></nav>
+    <button class="burger" aria-label="Menú"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<nav class="movil"><a href="index.html" class="">Inicio</a><a href="servicios.html" class="">Servicios</a><a href="ductos.html" class="act">Cotizar ductos</a><a href="conocenos.html" class="">Conócenos</a><a href="nosotros.html" class="">Nosotros</a><a href="contacto.html" class="">Contacto</a><a href="contacto.html" class="btn">Cotizar proyecto</a><a class="btn wa solo-wa" href="#">WhatsApp</a></nav>
+<main>
+<section class="sub sub-taller" id="top"><img class="fondo" src="img/taller/ares.jpeg" alt="Máquina ARES en el taller DHELMEC"><div class="wrap"><p class="ojo enter">Ductería</p><h1 class="enter d1">Cotiza tus ductos <em>a la medida.</em></h1><p class="lead enter d2">Espiroducto hecho en nuestro taller con máquina ARES, ducto recto, codos y piezas especiales.</p><div class="acciones enter d3" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn lleno" href="#cotizar">Armar mi cotización</a><a class="btn wa solo-wa" href="#">WhatsApp</a></div></div></section>
+<section id="cotizar" class="band"><div class="wrap"><div class="contacto">
+<form class="form" id="f-ductos">
+<h3>Tu lista de piezas</h3><p>Agrega cada pieza que necesitas. Si no sabes algún dato, déjalo en "No sé" y te ayudamos.</p>
+<div class="fila"><div><label for="d-tipo">Pieza</label><select id="d-tipo"><option>Espiroducto</option><option>Ducto recto</option><option>Codo</option><option>Tee</option><option>Reducción</option><option>Pieza especial</option></select></div>
+<div><label for="d-mat">Material</label><select id="d-mat"><option>Galvanizado</option><option>Acero negro</option><option>Acero inoxidable</option><option>No sé</option></select></div></div>
+<div class="fila"><div><label for="d-med">Diámetro o medida</label><input id="d-med" placeholder="Ej. 12 pulgadas"></div><div><label for="d-cal">Calibre</label><input id="d-cal" placeholder="Ej. 22, o No sé"></div></div>
+<div class="fila"><div><label for="d-can">Cantidad</label><input id="d-can" type="number" min="1" step="any" inputmode="decimal" placeholder="Ej. 40"></div><div><label for="d-uni">Unidad</label><select id="d-uni"><option>metros</option><option>piezas</option></select></div></div>
+<button class="btn mas" type="button" id="d-add">+ Agregar a la lista</button>
+<p class="aviso" id="d-av" role="status"></p><ul class="lista-d" id="d-lista"></ul>
+<h3 style="margin-top:22px">Tus datos</h3>
+<div class="fila"><div><label for="nombre">Nombre *</label><input id="nombre" name="nombre" required placeholder="Tu nombre"></div><div><label for="empresa">Empresa o planta</label><input id="empresa" name="empresa" placeholder="Nombre de la empresa"></div></div>
+<div class="fila"><div><label for="telefono">Teléfono o WhatsApp *</label><input id="telefono" name="telefono" type="tel" required placeholder="449 000 0000"></div><div><label for="d-ciu">Ciudad de entrega</label><input id="d-ciu" placeholder="Ej. Aguascalientes"></div></div>
+<label for="d-ins">¿Con instalación?</label><select id="d-ins"><option>Solo fabricación</option><option>Fabricación e instalación</option><option>No sé todavía</option></select>
+<label for="d-not">Notas</label><textarea id="d-not" placeholder="Para qué es, fecha en que lo necesitas, si tienes plano"></textarea>
+<input type="hidden" name="mensaje" id="mensaje">
+<button class="btn lleno" type="submit">Pedir cotización</button><small>Sin compromiso. DHELMEC revisa tu lista y te manda el precio.</small></form>
+<div><div class="foto-marco"><img src="img/taller/ductos-fabricados.jpeg" alt="Ductos fabricados por DHELMEC" loading="lazy"><span>Ductos de nuestro taller</span></div>
+<div class="lista-c" style="margin-top:26px"><div><b>Teléfono</b><a data-tel href="tel:4499120139">449 912 0139</a><a data-tel2 href="#"></a></div><div><b>Correo</b><a data-email href="mailto:grivera_esi@hotmail.com">grivera_esi@hotmail.com</a></div></div></div>
+</div></div></section>
+<section><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Fabricación real</p><h2>Hecho en <em>nuestro taller.</em></h2></div></div><div class="grid-g tres" data-rv-g><a href="img/taller/ares.jpeg" data-lb><img src="img/taller/ares.jpeg" alt="Máquina ARES" loading="lazy"></a><a href="img/r-23.jpg" data-lb><img src="img/r-23.jpg" alt="Fabricación en el taller" loading="lazy"></a><a href="img/r-25.jpg" data-lb><img src="img/r-25.jpg" alt="Codos y ductos" loading="lazy"></a><a href="img/r-24.jpg" data-lb><img src="img/r-24.jpg" alt="Piezas de ductería" loading="lazy"></a><a href="img/r-22.jpg" data-lb><img src="img/r-22.jpg" alt="Ductos bridados" loading="lazy"></a><a href="img/r-26.jpg" data-lb><img src="img/r-26.jpg" alt="Ducto listo para entrega" loading="lazy"></a></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><img src="img/logo.png" alt="DHELMEC"><p>Desarrollos Hidrocálidos Electromecánicos S.A. de C.V. Instalaciones electromecánicas, proyectos eléctricos, pailería, tuberías y maniobras para la industria. Más de 30 años de experiencia. Aguascalientes, México.</p></div>
+      <div><h4>Menú</h4><nav><a href="index.html" class="">Inicio</a><a href="servicios.html" class="">Servicios</a><a href="ductos.html" class="act">Cotizar ductos</a><a href="conocenos.html" class="">Conócenos</a><a href="nosotros.html" class="">Nosotros</a><a href="contacto.html" class="">Contacto</a></nav></div>
+      <div><h4>Contacto</h4><p data-dir>Calle Circe #106, Fracc. Las Hadas, C.P. 20140, Aguascalientes, Ags.</p><p>Tel: <a data-tel href="tel:4499120139">449 912 0139</a><a data-tel2 href="#"></a></p><p>Correo: <a data-email href="mailto:grivera_esi@hotmail.com">grivera_esi@hotmail.com</a></p></div>
+    </div>
+    <div class="abajo"><span>© 2026 DHELMEC · Desarrollos Hidrocálidos Electromecánicos S.A. de C.V.</span><a href="#top">Volver arriba ↑</a></div>
+  </div>
+</footer>
+<a class="flota solo-wa" href="#" aria-label="WhatsApp"></a>
+<script src="config.js"></script>
+<script src="ductos.js"></script><script src="app.js"></script>
+</body>
+</html>
