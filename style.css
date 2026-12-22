@@ -259,3 +259,6 @@ section:not(.band) .proy div{background:var(--carbon)}
 .org .n3 b{background:var(--negro);border:1.5px solid var(--amarillo);color:var(--crema)}
 @media(min-width:700px){.org .n2{grid-template-columns:repeat(3,1fr)}.org .n3{grid-template-columns:repeat(5,1fr)}}
 .lista-c a+a{color:var(--crema)}
+.vids{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:800px){.vids{grid-template-columns:repeat(3,1fr)}}
+.vids video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:4px;display:block}
