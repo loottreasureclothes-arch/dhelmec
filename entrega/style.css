@@ -326,3 +326,6 @@ main>section.hero::after,main>section.sub::after{content:"";position:absolute;le
 @media(max-width:819px){.editorial-galeria a:nth-child(4){grid-column:span 2}.obra-mosaico img[src$="r-02.jpg"]{object-position:85% center}}
 .nav a.btn{border-color:var(--rojo)}
 @media(max-height:700px){.movil{justify-content:flex-start;overflow-y:auto;padding:76px 32px 24px}.movil>*{flex:none}.movil a{font-size:min(40px,6.2vh);padding:min(8px,1vh) 0}.movil .btn{margin-top:14px;font-size:17px}}
+#trabajos .col a:last-child{grid-column:span 2;aspect-ratio:2/1}
+.cab .ojo{max-width:none}
+.cab h2{text-wrap:balance}
