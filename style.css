@@ -262,3 +262,23 @@ section:not(.band) .proy div{background:var(--carbon)}
 .vids{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:800px){.vids{grid-template-columns:repeat(3,1fr)}}
 .vids video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:4px;display:block}
+@media(min-width:800px){.vids video.g{grid-column:1/-1}}
+
+/* ===== TEMA CLARO (dic 2026): blanco, rojo y negro como el folder de DHELMEC. Las zonas con foto o barra siguen oscuras. ===== */
+:root{--negro:#fff;--carbon:#f3f3f5;--humo:#e9e9ec;--linea:#dcdce1;--crema:#17171a;--gris:#5b5c63;--amarillo:#e3161c}
+.hero,.sub,.top,.movil,footer,.tarj,.band-rojo,.lb,.foto-marco span{--negro:#0e0e10;--carbon:#17171a;--humo:#222226;--linea:#2f2f35;--crema:#f3eee4;--gris:#b9b6ae;--amarillo:#ffd400;color:var(--crema)}
+.btn{color:var(--rojo)}
+.btn:hover,.btn.lleno,.hero .btn,.sub .btn,.top .btn,.movil .btn{color:#fff}
+.btn.wa{color:#062b14}.btn.wa:hover{color:#fff}
+.band-rojo .btn{color:#fff;border-color:#fff}
+.form,.mv article{background:#fff;border:1px solid var(--linea);box-shadow:0 10px 30px rgba(20,20,25,.06)}
+.cli span{background:var(--carbon);color:#17171a;border-bottom:3px solid var(--rojo)}
+.cli.chico span{background:#fff;border:1px solid var(--linea)}
+.org .n2 b{background:#17171a;color:#fff}
+.org .n3 b{border-color:var(--linea)}
+.proy div,.val div{border-top-color:var(--rojo)}
+.ofr li,.band .proy div{box-shadow:0 1px 0 var(--linea)}
+footer{border-top:5px solid var(--rojo)}
+main>section:not(.hero):not(.sub):not(.band-rojo){position:relative}
+main>section.sub::after,main>section.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(110deg,var(--rojo) 0 62%,#0e0e10 62% 100%);z-index:2}
+.hero .fondo::after{background:linear-gradient(180deg,rgba(14,14,16,.66) 0%,rgba(14,14,16,.42) 45%,rgba(14,14,16,.93) 100%)}

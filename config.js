@@ -6,5 +6,5 @@ window.DHELMEC = {
   tel2: "449 996 6914",
   email: "grivera_esi@hotmail.com",
   direccion: "Calle Circe #106, Fracc. Las Hadas, C.P. 20140, Aguascalientes, Ags.",
-  video: "video/obra-3.mp4"
+  video: "video/dron.mp4"
 };

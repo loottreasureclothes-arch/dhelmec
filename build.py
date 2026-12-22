@@ -18,7 +18,7 @@ def shell(archivo, titulo, desc, cuerpo):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:image" content="img/r-16.jpg">
+<meta property="og:title" content="{titulo}"><meta property="og:description" content="{desc}"><meta property="og:image" content="img/dron-portada.jpg">
 </head>
 <body>
 <header class="top">
@@ -150,7 +150,7 @@ CONTACTO_BLOQUE = '''
 # ---------- INICIO ----------
 index = f'''
 <section class="hero" id="top">
-  <div class="fondo"><img src="img/r-16.jpg" alt="Obra DHELMEC" fetchpriority="high"><video muted loop playsinline autoplay aria-hidden="true"></video></div>
+  <div class="fondo"><img src="img/dron-portada.jpg" alt="Taller DHELMEC visto desde el dron" fetchpriority="high"><video muted loop playsinline autoplay aria-hidden="true"></video></div>
   <img class="rayo" src="img/rayo.svg" alt="" aria-hidden="true">
   <div class="wrap">
     <p class="ojo enter">Aguascalientes · Industria</p>
@@ -253,26 +253,17 @@ nosotros = f'''
 # ---------- CONÓCENOS (galería completa) ----------
 OBRA = ["r-04","r-06","r-08","r-09","r-02","r-03","r-13","r-18","r-20","r-28","r-01","r-10","r-11","r-15"]
 fotos = [f"{n}.jpg" for n in OBRA]
-vids = "".join(f'<video src="video/obra-{i}.mp4" controls muted playsinline preload="metadata"></video>' for i in (3,1,2))
+vids = '<video class="g" src="video/dron.mp4" poster="img/dron-portada.jpg" controls muted playsinline preload="metadata"></video>' + "".join(f'<video src="video/obra-{i}.mp4" controls muted playsinline preload="metadata"></video>' for i in (3,1,2))
 grid = "".join(f'<a href="img/{f}" data-lb><img src="img/{f}" alt="Obra DHELMEC" loading="lazy"></a>' for f in fotos)
 MAQ = [("n-m-verson-gris","Dobladora mecánica Verson"),("n-m-hydratool","Cizalla hidráulica HTC Hydra-Tool"),("n-m-verson-verde","Dobladora mecánica Verson"),("n-m-dobladora-verde","Dobladora mecánica"),("n-m-cizalla-mecanica","Cizalla mecánica de guillotina"),("n-m-cizalla-hidraulica","Cizalla hidráulica"),("n-m-sierra","Cortadora de disco"),("n-m-roscadora","Roscadora de tubo"),("n-m-taladros","Taladros"),("n-m-ares","ARES"),("n-m-inox","Equipo en acero inoxidable")]
 maq = "".join(f'<a class="maq" href="img/{n}.jpg" data-lb><img src="img/{n}.jpg" alt="{t}" loading="lazy"><b>{t}</b></a>' for n,t in MAQ)
 PIEZAS = ["r-22","r-24","r-25","r-26","r-23","r-27"]
 piezas = "".join(f'<a href="img/{n}.jpg" data-lb><img src="img/{n}.jpg" alt="Pieza fabricada por DHELMEC" loading="lazy"></a>' for n in PIEZAS)
 conocenos = f'''
-<section class="sub" id="top"><img class="fondo" src="img/r-15.jpg" alt=""><div class="wrap"><p class="ojo enter">Conócenos</p><h1 class="enter d1">Nuestro taller, <em>pieza por pieza.</em></h1><p class="lead enter d2">Lo que fabricamos y con qué lo fabricamos: ductos y espirotubo en varios calibres y materiales, estructuras, inoxidable, tubería bridada y la maquinaria del taller.</p></div></section>
+<section class="sub" id="top"><img class="fondo" src="img/r-15.jpg" alt=""><div class="wrap"><p class="ojo enter">Conócenos</p><h1 class="enter d1">Nuestro trabajo, <em>obra por obra.</em></h1><p class="lead enter d2">Lo que fabricamos en el taller y lo que hacemos en planta: ductos, pailería, equipos en inoxidable, instalaciones y maniobras de maquinaria.</p></div></section>
 <section><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Lo que fabricamos</p><h2>Ductos, pailería <em>y equipos.</em></h2></div><p>Ductos y codos de gran diámetro, tanques y piezas de pailería, y equipos de acero inoxidable hechos en nuestro taller.</p></div><div class="grid-g" data-rv-g>{piezas}</div></div></section>
-<section class="band"><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Con qué lo hacemos</p><h2>Maquinaria <em>del taller.</em></h2></div><p>Dobladoras Verson, cizallas hidráulicas y mecánicas, cortadora, taladros y roscadora de tubo. Equipo propio en nuestro taller de Las Hadas, Aguascalientes.</p></div><div class="grid-m" data-rv-g>{maq}</div></div></section>
-<section><div class="wrap"><div class="cab" data-rv><div><p class="ojo">En obra</p><h2>Obras <em>y maniobras.</em></h2></div><p>Instalaciones en planta, maniobras con grúa y movimiento de maquinaria.</p></div><div class="grid-g" data-rv-g>{grid}</div></div></section>
-<section class="band"><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Videos</p><h2>Nuestras obras <em>en video.</em></h2></div></div><div class="vids" data-rv-g>{vids}</div></div></section>
-<section class="band"><div class="wrap">
-  <div class="cab" data-rv><div><p class="ojo">Todo listo para completar</p><h2>Lo que falta <em>de DHELMEC.</em></h2></div><p>La página ya funciona. Estos datos se agregan en cuanto el taller los mande.</p></div>
-  <div class="falta" data-rv-g>
-    <div><i></i><div><b>WhatsApp</b><span>Con el número de celular, los botones verdes y el formulario mandan directo al taller.</span></div></div>
-    <div><i></i><div><b>Video del dron</b><span>Va de fondo en la portada mostrando todas las instalaciones.</span></div></div>
-    <div><i></i><div><b>Qué hace la máquina ARES</b><span>No aparece en catálogos; falta confirmar su función para describirla.</span></div></div>
-  </div>
-</div></section>
+<section class="band"><div class="wrap"><div class="cab" data-rv><div><p class="ojo">En obra</p><h2>Obras <em>y maniobras.</em></h2></div><p>Instalaciones en planta, maniobras con grúa y movimiento de maquinaria.</p></div><div class="grid-g" data-rv-g>{grid}</div></div></section>
+<section><div class="wrap"><div class="cab" data-rv><div><p class="ojo">Videos</p><h2>El taller y las obras <em>en video.</em></h2></div><p>Recorrido con dron por nuestro taller en Las Hadas y tomas de obra en planta.</p></div><div class="vids" data-rv-g>{vids}</div></div></section>
 {CONTACTO_BLOQUE}
 '''
 
@@ -287,7 +278,7 @@ paginas = {
  "index.html": ("DHELMEC · Fabricación metálica e instalaciones electromecánicas en Aguascalientes","Instalaciones electromecánicas, proyectos eléctricos, pailería, tuberías y maniobras de maquinaria. Más de 30 años de experiencia. Aguascalientes.", index),
  "servicios.html": ("Servicios | DHELMEC","Instalaciones electromecánicas, ductos, pailería, soldadura, tuberías de proceso y movimiento de maquinaria.", servicios),
  "nosotros.html": ("Nosotros | DHELMEC","Quiénes somos, misión, visión, valores, clientes y proyectos de Desarrollos Hidrocálidos Electromecánicos.", nosotros),
- "conocenos.html": ("Conócenos | DHELMEC","Galería del taller de DHELMEC en Aguascalientes.", conocenos),
+ "conocenos.html": ("Conócenos | DHELMEC","Obras, maniobras y fabricación de DHELMEC en Aguascalientes: fotos y video.", conocenos),
  "contacto.html": ("Contacto | DHELMEC","Cotiza tu proyecto industrial con DHELMEC en Aguascalientes.", contacto),
 }
 for archivo,(t,d,cuerpo) in paginas.items():
